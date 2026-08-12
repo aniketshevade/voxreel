@@ -21,7 +21,6 @@ assets:
     type: illustration
     subject: "missing gap absence silhouette"
 slots:
-  eyebrow: "Thinking tools · No. 01"
   outro_brand: ""
 ---
 

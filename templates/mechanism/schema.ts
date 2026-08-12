@@ -17,7 +17,7 @@
 import { z } from "zod";
 
 export const MechanismSlots = z.object({
-  eyebrow: z.string().min(1).describe("Top-left chip, e.g. 'Mechanisms · No. 01'"),
+  eyebrow: z.string().default("").describe("Top-left chip, e.g. 'Mechanisms · No. 01'"),
   outro_brand: z.string().default("").describe("Bottom-right brand mark"),
   // Optional actor color-coding
   actor_a_name: z.string().optional(),

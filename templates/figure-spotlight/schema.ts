@@ -19,7 +19,7 @@
 import { z } from "zod";
 
 export const FigureSpotlightSlots = z.object({
-  eyebrow: z.string().min(1).describe("Top-left chip, e.g. 'Thinkers · No. 01'"),
+  eyebrow: z.string().default("").describe("Top-left chip, e.g. 'Thinkers · No. 01'"),
   outro_brand: z.string().default("").describe("Bottom-right brand mark"),
 
   // Optional: legacy fields kept for backward compatibility with existing

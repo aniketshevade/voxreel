@@ -2,7 +2,7 @@
 title: "Goodhart's Law"
 slug: example-vector
 mood: reflective
-eyebrow: "Thinking tools · No. 02"
+eyebrow: ""
 brand_mark: ""
 scenes:
   - visual: quote-reveal

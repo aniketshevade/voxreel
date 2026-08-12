@@ -371,11 +371,23 @@ async function main() {
   const timings: Timings = JSON.parse(await fs.readFile(timingsPath, "utf8"));
 
   // Build base data map: uppercase slot keys + general fields
+  const eyebrow = slots.eyebrow ?? "";
+  const brand = slots.outro_brand ?? process.env.BRAND_MARK ?? "";
+
   const data: Record<string, string | number> = {
     TITLE: script.data.title ?? concept,
     CONCEPT_ID: concept,
-    EYEBROW: slots.eyebrow ?? "",
-    OUTRO_BRAND: slots.outro_brand ?? process.env.BRAND_MARK ?? "",
+    EYEBROW: eyebrow,
+    OUTRO_BRAND: brand,
+    // Chrome is opt-in: an empty slot emits no element at all, rather than an
+    // empty pill that still paints a background. Set `eyebrow:` / `outro_brand:`
+    // in script frontmatter to turn them on.
+    EYEBROW_BLOCK: eyebrow
+      ? `<div class="eyebrow-pill">${escapeHtml(eyebrow)}</div>`
+      : "",
+    BRAND_BLOCK: brand
+      ? `<div class="brand-mark">${escapeHtml(brand)}</div>`
+      : "",
   };
 
   for (const [key, val] of Object.entries(slots)) {
