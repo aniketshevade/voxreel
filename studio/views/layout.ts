@@ -14,7 +14,8 @@ export function layout(title: string, body: string): string {
       <a href="/" class="logo">voxreel studio</a>
       <div class="nav-links">
         <a href="/">Scripts</a>
-        <a href="/new">+ New</a>
+        <a href="/build">+ Build</a>
+        <a href="/new">Raw editor</a>
         <a href="/voice">Voice</a>
         <a href="/setup">Setup</a>
       </div>

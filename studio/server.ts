@@ -7,6 +7,7 @@ import { previewRoutes } from "./routes/preview.ts";
 import { captionRoutes } from "./routes/caption.ts";
 import { setupRoutes } from "./routes/setup.ts";
 import { voiceRoutes } from "./routes/voice.ts";
+import { buildRoutes } from "./routes/build.ts";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 
@@ -61,6 +62,7 @@ app.route("/caption", captionRoutes);
 // need the project root to inspect and write local files.
 setupRoutes(app, ROOT);
 voiceRoutes(app, ROOT);
+buildRoutes(app, ROOT);
 
 console.log("voxreel studio → http://localhost:3000");
 
