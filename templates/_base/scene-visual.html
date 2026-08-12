@@ -1,0 +1,41 @@
+<!--
+  Universal scene-visual mount.
+
+  This file is a TEMPLATE FRAGMENT consumed by pipeline/3-compose.ts.
+  It documents the four possible markup shapes the compose stage emits
+  for a single scene's full-bleed visual, based on the asset's `type`.
+
+  At compose time, exactly one of the four blocks below is emitted per
+  scene, with {{SCENE_ID}} and asset-specific values substituted.
+
+  ─── photo / portrait ────────────────────────────────────────────────
+  <div class="scene-visual is-photo" id="visual-{{SCENE_ID}}">
+    <img class="bg-image" src="./{{ASSET_PATH}}" alt="" />
+  </div>
+
+  ─── illustration (inline SVG) ───────────────────────────────────────
+  <div class="scene-visual is-illustration" id="visual-{{SCENE_ID}}">
+    {{INLINE_SVG_MARKUP}}
+  </div>
+
+  ─── animation (Lottie) ──────────────────────────────────────────────
+  <div class="scene-visual is-animation" id="visual-{{SCENE_ID}}">
+    <div class="lottie-mount" data-lottie-src="./{{ASSET_PATH}}"
+         data-loop="true" data-autoplay="true"></div>
+  </div>
+
+  ─── data-anim (compose-generated SVG chart) ─────────────────────────
+  <div class="scene-visual is-data" id="visual-{{SCENE_ID}}">
+    {{GENERATED_CHART_SVG}}
+  </div>
+
+  ─── fallback (no asset, gradient + scene title) ─────────────────────
+  <div class="scene-visual is-fallback" id="visual-{{SCENE_ID}}">
+    <div class="fallback-title">{{SCENE_TITLE}}</div>
+  </div>
+
+  Animation timing is layered on top via GSAP in the composition's main
+  <script>: each visual's GSAP timeline runs Ken Burns (for images),
+  fade-in / fade-out at scene boundaries, and Lottie bootstrap (for
+  animations). See templates/_base/lottie-init.js for the Lottie loader.
+-->

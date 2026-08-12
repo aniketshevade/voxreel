@@ -1,0 +1,121 @@
+{
+  "$comment": "List of available Motion Canvas primitives. Used by script writers (and future script generation) to pick the right visual per scene.",
+  "primitives": [
+    {
+      "name": "concept-diagram",
+      "use_when": "Concepts have relationships (supply-demand, feedback loops, systems with multiple actors)",
+      "schema": {
+        "title": "string",
+        "accent": "amber|blue-grey|teal|coral",
+        "nodes": [{ "id": "string", "label": "string", "x": "number (-540..540)", "y": "number (-960..960)" }],
+        "edges": [{ "from": "node-id", "to": "node-id", "label?": "string" }]
+      }
+    },
+    {
+      "name": "data-bar",
+      "use_when": "Numerical comparison across 2-5 categories",
+      "schema": {
+        "title": "string",
+        "accent": "amber|blue-grey|teal|coral",
+        "unit?": "string",
+        "bars": [{ "label": "string", "value": "number", "color?": "amber|blue-grey|teal|coral" }],
+        "source?": "string"
+      }
+    },
+    {
+      "name": "quote-reveal",
+      "use_when": "Key definitions, principles, memorable phrases attributed to someone",
+      "schema": {
+        "quote": "string",
+        "attribution": "string",
+        "accent": "amber|blue-grey|teal|coral"
+      }
+    },
+    {
+      "name": "comparison",
+      "use_when": "X→Y, Y→Z, Z→W parallel branches showing input → outcome",
+      "schema": {
+        "title": "string",
+        "accent": "amber|blue-grey|teal|coral",
+        "branches": [{ "input": "string", "output": "string", "color?": "amber|blue-grey|teal|coral" }]
+      }
+    },
+    {
+      "name": "causal-chain",
+      "use_when": "Sequential mechanism: X causes Y causes Z (process flows, dominoes)",
+      "schema": {
+        "title": "string",
+        "accent": "amber|blue-grey|teal|coral",
+        "direction?": "horizontal|vertical (default vertical)",
+        "steps": [{ "label": "string" }]
+      }
+    },
+    {
+      "name": "principle-card",
+      "use_when": "Single bold principle / definition / heuristic without attribution",
+      "schema": {
+        "eyebrow?": "string",
+        "principle": "string",
+        "subtext?": "string",
+        "accent": "amber|blue-grey|teal|coral"
+      }
+    },
+    {
+      "name": "data-reveal",
+      "use_when": "One big number that tells the whole story (no comparison needed)",
+      "schema": {
+        "eyebrow?": "string",
+        "value": "number",
+        "prefix?": "string",
+        "suffix?": "string",
+        "label": "string",
+        "context?": "string",
+        "accent": "amber|blue-grey|teal|coral"
+      }
+    },
+    {
+      "name": "list-bullets",
+      "use_when": "3-5 numbered or bulleted points (rules, steps, takeaways)",
+      "schema": {
+        "title": "string",
+        "accent": "amber|blue-grey|teal|coral",
+        "numbered?": "boolean (default true)",
+        "items": [{ "heading": "string", "body?": "string" }]
+      }
+    },
+    {
+      "name": "timeline",
+      "use_when": "Dated events in sequence (history, evolution, milestones)",
+      "schema": {
+        "title": "string",
+        "accent": "amber|blue-grey|teal|coral",
+        "events": [{ "date": "string", "label": "string", "body?": "string" }]
+      }
+    },
+    {
+      "name": "photo-ken-burns",
+      "use_when": "A real photograph carries the scene (figures, places, objects). Vector primitives feel wrong.",
+      "schema": {
+        "subject?": "string (Pexels search query — auto-fetched if PEXELS_API_KEY set)",
+        "src?": "string (direct https URL OR pre-cached path; supplies image without auto-fetch)",
+        "pan?": "left|right|up|down|center (default center)",
+        "zoom?": "number 1.02..1.25 (default 1.08)",
+        "eyebrow?": "string (small caption top-left)",
+        "accent?": "amber|blue-grey|teal|coral"
+      }
+    },
+    {
+      "name": "line-graph",
+      "use_when": "Plotting a quantity over time, a trend, or a function/curve (growth, supply-demand, before-vs-after lines). The 3Blue1Brown graph look.",
+      "schema": {
+        "title": "string",
+        "accent": "amber|blue-grey|teal|coral",
+        "xLabel?": "string",
+        "yLabel?": "string",
+        "yMax?": "number (axis max; auto-derived if omitted)",
+        "lines": [{ "label": "string", "color?": "amber|blue-grey|teal|coral", "points": "number[] (y-values, evenly spaced along x)" }],
+        "highlight?": { "line": "number (line index)", "point": "number (point index)", "label?": "string" }
+      }
+    }
+  ]
+}

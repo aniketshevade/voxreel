@@ -1,0 +1,13 @@
+@import "../_base/chrome.css";
+
+/* mechanism (image-led, color-coded captions for two actors) */
+
+html, body, #root, .stage {
+  background: #0e0d0c;
+}
+
+.scene { padding: 0; }
+
+/* The actor colors are wired by the karaoke caption renderer's
+   `data-actor` attribute on each <span class="word">. The CSS variables
+   are defined in chrome.css; this template just leans on them. */

@@ -1,0 +1,328 @@
+/* voxreel — shared editorial chrome (1080×1920 vertical) */
+
+:root {
+  --ink: #0e0d0c;
+  --paper: #f4ede2;
+  --accent: #c8442a;
+  --accent-2: #1a4d3a;
+  --muted: #6b6457;
+  --rule: #d9cfbe;
+  /* Image-led mode: dark ink-on-image scrim + caption highlight colours */
+  --scrim: rgba(8, 7, 5, 0.82);
+  --caption-ink: #fff7e9;
+  --caption-active: #ffd56b;
+  --caption-dim: rgba(255, 247, 233, 0.45);
+  --accent-actor-a: #6bb6ff;   /* mechanism: actor A */
+  --accent-actor-b: #ff9466;   /* mechanism: actor B */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  margin: 0;
+  width: 1080px;
+  height: 1920px;
+  background: #000;
+  overflow: hidden;
+  font-family: ui-serif, "Iowan Old Style", "Charter", Georgia, serif;
+  color: var(--ink);
+}
+
+#root, .stage {
+  width: 1080px;
+  height: 1920px;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* Paper grain */
+#root::after, .stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+  opacity: .5;
+  z-index: 100;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  padding: 120px 80px;
+}
+
+/* ─── Typography ──────────────────────────────────────────────── */
+
+.eyebrow {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 28px;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 168px;
+  line-height: .92;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-style: italic;
+}
+
+h1 .amp { color: var(--accent); }
+
+h2 {
+  font-size: 96px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+p.lead {
+  font-size: 44px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+blockquote {
+  font-size: 64px;
+  line-height: 1.22;
+  font-style: italic;
+  border-left: 8px solid var(--accent);
+  padding-left: 40px;
+}
+
+blockquote cite {
+  display: block;
+  margin-top: 36px;
+  font-style: normal;
+  font-size: 26px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+/* ─── Footer rule ─────────────────────────────────────────────── */
+
+.footer-rule {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, monospace;
+  font-size: 22px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+
+/* ─── Hidden audio ────────────────────────────────────────────── */
+
+audio { display: none; }
+
+/* ─── Image-led visual mount (full-bleed background) ──────────── */
+
+.scene-visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.scene-visual .bg-image,
+.scene-visual .bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.scene-visual.is-illustration {
+  background: var(--paper);
+}
+
+.scene-visual.is-illustration .bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.scene-visual.is-animation {
+  background: var(--paper);
+}
+
+.scene-visual.is-animation .lottie-mount {
+  position: absolute;
+  inset: 0;
+}
+
+/* Dark scrim at the bottom for caption legibility (above the bg image) */
+.scene-visual::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 40%,
+    rgba(0, 0, 0, 0.75) 70%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  pointer-events: none;
+  z-index: 2;  /* above bg-image (z-index auto), below caption-strip (z-index 20) */
+}
+
+/* Title-only fallback (no asset, gradient + big type) */
+.scene-visual.is-fallback {
+  background: linear-gradient(135deg, var(--paper) 0%, #e7d9bd 60%, #d6c298 100%);
+}
+.scene-visual.is-fallback .fallback-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 80px;
+  font-style: italic;
+  font-size: 168px;
+  line-height: .92;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* ─── Eyebrow + brand chrome ──────────────────────────────────── */
+
+.eyebrow-pill {
+  position: absolute;
+  top: 64px;
+  left: 64px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--scrim);
+  color: var(--caption-ink);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 24px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.eyebrow-pill::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.brand-mark {
+  position: absolute;
+  bottom: 64px;
+  right: 64px;
+  z-index: 30;
+  font-family: ui-monospace, monospace;
+  font-size: 22px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--caption-ink);
+  opacity: .85;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* ─── Karaoke caption strip ───────────────────────────────────── */
+
+.caption-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Sentences are stacked at the same bottom position; only one is visible
+   at a time (opacity controlled by GSAP timeline). */
+.caption-sentence {
+  position: absolute;
+  bottom: 200px;
+  left: 80px;
+  right: 80px;
+  margin: 0;
+  font-family: ui-sans-serif, "Inter", "Helvetica Neue", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 72px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--caption-ink);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+}
+
+.caption-sentence .word {
+  display: inline-block;
+  color: var(--caption-ink);
+  margin: 0 4px 0 0;
+  /* Karaoke flash: each word's `style="animation-delay"` (set inline at
+     compose time) drives a brief yellow pulse exactly when that word is
+     spoken. Pure CSS — survives HyperFrames frame-by-frame seeking. */
+  animation-name: word-pop;
+  animation-duration: 0.32s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  animation-timing-function: ease-out;
+  /* Default delay: way past the composition end (effectively never plays) —
+     overridden per-word by inline animation-delay set at compose. */
+  animation-delay: 9999s;
+}
+
+/* Default karaoke flash: yellow color + lift. */
+@keyframes word-pop {
+  0%   { color: var(--caption-ink);   transform: translateY(0); }
+  18%  { color: var(--caption-active); transform: translateY(-3px); }
+  60%  { color: var(--caption-active); transform: translateY(0); }
+  100% { color: var(--caption-ink);   transform: translateY(0); }
+}
+
+/* Actor-coded karaoke flash: keep the actor's color, boost brightness +
+   add a glow to mark the moment without losing the color identity. */
+@keyframes word-pop-actor {
+  0%   { filter: brightness(1);   transform: translateY(0);    text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+  18%  { filter: brightness(1.5); transform: translateY(-3px); text-shadow: 0 0 28px currentColor, 0 4px 24px rgba(0,0,0,0.85); }
+  60%  { filter: brightness(1.5); transform: translateY(0);    text-shadow: 0 0 28px currentColor, 0 4px 24px rgba(0,0,0,0.85); }
+  100% { filter: brightness(1);   transform: translateY(0);    text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+}
+
+/* Override the animation-name for actor-tagged words */
+.caption-sentence .word[data-actor="a"],
+.caption-sentence .word[data-actor="b"] {
+  animation-name: word-pop-actor;
+}
+
+.caption-sentence .word[data-actor="a"] { color: var(--accent-actor-a); }
+.caption-sentence .word[data-actor="b"] { color: var(--accent-actor-b); }

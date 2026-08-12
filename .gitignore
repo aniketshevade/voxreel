@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.venv/
+venv/
+
+# python
+*.pyc
+__pycache__/
+*.egg-info/
+
+# pipeline output
+out/
+motion-canvas-project/output/
+motion-canvas-project/public/photos/
+
+# cached / fetched media (re-fetchable, often non-redistributable)
+assets/library/
+music/library/
+media/
+
+# voice references — never commit a voice you can clone
+voices/*.wav
+voices/*.mp3
+
+# secrets
+.env
+
+# os
+.DS_Store
+.claude/

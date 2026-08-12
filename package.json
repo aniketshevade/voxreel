@@ -1,0 +1,27 @@
+{
+  "name": "voxreel",
+  "version": "0.1.0",
+  "description": "Open-source pipeline: markdown script → your cloned voice → animated vertical Reel or YouTube long-form MP4. Runs locally, no paid APIs.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "make": "bun run make.ts",
+    "make-v3": "bun run make-v3.ts",
+    "compose": "bun run pipeline/3-compose.ts",
+    "render": "bun run pipeline/4-render.ts",
+    "studio": "bun run studio/server.ts"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "hono": "^4.7.0",
+    "hyperframes": "^0.4.42",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

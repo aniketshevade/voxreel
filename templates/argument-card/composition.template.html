@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+
+<div id="root"
+     class="stage"
+     data-composition-id="main"
+     data-start="0"
+     data-duration="{{TOTAL}}"
+     data-width="1080"
+     data-height="1920">
+
+  <!-- Scene 1: HOOK -->
+  <section class="scene clip" id="s1" data-start="{{S1_START}}" data-duration="{{S1_DURATION}}">
+    <div class="eyebrow">{{EYEBROW}}</div>
+    <div class="hook-question">{{HOOK_QUESTION}}</div>
+    <div class="hook-subline">{{HOOK_SUBLINE}}</div>
+    <div class="footer-rule">
+      <span>Question</span>
+      <span data-stamp="s1"></span>
+    </div>
+  </section>
+
+  <!-- Scene 2: CLAIM -->
+  <section class="scene clip" id="s2" data-start="{{S2_START}}" data-duration="{{S2_DURATION}}">
+    <div class="claim-tag">{{CLAIM_TAG}}</div>
+    <div class="claim-text">{{CLAIM_TEXT}}</div>
+    <div class="footer-rule">
+      <span>Claim</span>
+      <span data-stamp="s2"></span>
+    </div>
+  </section>
+
+  <!-- Scene 3: EVIDENCE -->
+  <section class="scene clip" id="s3" data-start="{{S3_START}}" data-duration="{{S3_DURATION}}">
+    <div class="eyebrow">Evidence</div>
+    <h2>{{EVIDENCE_HEADLINE}}</h2>
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <div class="ev-label">{{EVIDENCE_CARD1_LABEL}}</div>
+        <div class="ev-body">{{EVIDENCE_CARD1_BODY}}</div>
+      </div>
+      <div class="evidence-card">
+        <div class="ev-label">{{EVIDENCE_CARD2_LABEL}}</div>
+        <div class="ev-body">{{EVIDENCE_CARD2_BODY}}</div>
+      </div>
+    </div>
+    <div class="footer-rule">
+      <span>Data</span>
+      <span data-stamp="s3"></span>
+    </div>
+  </section>
+
+  <!-- Scene 4: COUNTER -->
+  <section class="scene clip" id="s4" data-start="{{S4_START}}" data-duration="{{S4_DURATION}}">
+    <div class="counter-intro">{{COUNTER_INTRO}}</div>
+    <div class="counter-text">{{COUNTER_TEXT}}</div>
+    <div class="counter-source">{{COUNTER_SOURCE}}</div>
+    <div class="footer-rule">
+      <span>Counterpoint</span>
+      <span data-stamp="s4"></span>
+    </div>
+  </section>
+
+  <!-- Scene 5: RESOLUTION -->
+  <section class="scene clip" id="s5" data-start="{{S5_START}}" data-duration="{{S5_DURATION}}">
+    <div class="eyebrow">Resolution</div>
+    <h2>{{RESOLUTION_HEADLINE}}</h2>
+    <div class="resolution-body">{{RESOLUTION_BODY}}</div>
+    <div class="quotable">{{RESOLUTION_QUOTABLE}}</div>
+    <div class="footer-rule">
+      <span>Takeaway</span>
+      <span data-stamp="s5"></span>
+    </div>
+  </section>
+
+  <audio id="narration" src="./narration.wav" data-start="0" preload="auto"></audio>
+  <audio id="music" src="./music.mp3" data-start="0" data-volume="0.15" preload="auto"></audio>
+
+</div>
+
+<script>
+  const TIMINGS = /*__TIMINGS__*/{};
+  const TOTAL = /*__TOTAL__*/0;
+
+  function fmt(t) {
+    const m = String(Math.floor(t / 60)).padStart(2, '0');
+    const s = String(Math.floor(t % 60)).padStart(2, '0');
+    return `${m} : ${s}`;
+  }
+  Object.entries(TIMINGS).forEach(([id, t]) => {
+    const el = document.querySelector(`[data-stamp="${id}"]`);
+    if (el) el.textContent = `${fmt(t.start)} — ${fmt(t.start + t.duration)}`;
+  });
+
+  const tl = gsap.timeline({ paused: true });
+
+  // Scene 1: hook
+  const s1 = TIMINGS.s1;
+  if (s1) {
+    tl.set('#s1', { opacity: 1 }, s1.start)
+      .from('#s1 .eyebrow', { y: 20, opacity: 0, duration: 0.5 }, s1.start)
+      .from('#s1 .hook-question', { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out' }, s1.start + 0.3)
+      .from('#s1 .hook-subline', { y: 20, opacity: 0, duration: 0.6 }, s1.start + 1.0)
+      .to('#s1', { opacity: 0, duration: 0.5 }, s1.start + s1.duration - 0.5);
+  }
+
+  // Scene 2: claim
+  const s2 = TIMINGS.s2;
+  if (s2) {
+    tl.set('#s2', { opacity: 1 }, s2.start)
+      .from('#s2 .claim-tag', { y: -30, opacity: 0, duration: 0.5, ease: 'power2.out' }, s2.start)
+      .from('#s2 .claim-text', { y: 50, opacity: 0, duration: 1.0, ease: 'power3.out' }, s2.start + 0.3)
+      .to('#s2', { opacity: 0, duration: 0.5 }, s2.start + s2.duration - 0.5);
+  }
+
+  // Scene 3: evidence cards
+  const s3 = TIMINGS.s3;
+  if (s3) {
+    tl.set('#s3', { opacity: 1 }, s3.start)
+      .from('#s3 .eyebrow', { y: 20, opacity: 0, duration: 0.5 }, s3.start)
+      .from('#s3 h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, s3.start + 0.3)
+      .from('#s3 .evidence-card:first-child', { y: 50, opacity: 0, duration: 0.7, ease: 'power3.out' }, s3.start + 1.0)
+      .from('#s3 .evidence-card:last-child', { y: 50, opacity: 0, duration: 0.7, ease: 'power3.out' }, s3.start + 1.6)
+      .to('#s3', { opacity: 0, duration: 0.5 }, s3.start + s3.duration - 0.5);
+  }
+
+  // Scene 4: counter
+  const s4 = TIMINGS.s4;
+  if (s4) {
+    tl.set('#s4', { opacity: 1 }, s4.start)
+      .from('#s4 .counter-intro', { scale: 0.5, opacity: 0, duration: 0.8, ease: 'back.out(1.5)' }, s4.start)
+      .from('#s4 .counter-text', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, s4.start + 0.6)
+      .from('#s4 .counter-source', { y: 20, opacity: 0, duration: 0.5 }, s4.start + 1.2)
+      .to('#s4', { opacity: 0, duration: 0.5 }, s4.start + s4.duration - 0.5);
+  }
+
+  // Scene 5: resolution
+  const s5 = TIMINGS.s5;
+  if (s5) {
+    tl.set('#s5', { opacity: 1 }, s5.start)
+      .from('#s5 .eyebrow', { y: 20, opacity: 0, duration: 0.5 }, s5.start)
+      .from('#s5 h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, s5.start + 0.3)
+      .from('#s5 .resolution-body', { y: 30, opacity: 0, duration: 0.8 }, s5.start + 0.8)
+      .from('#s5 .quotable', { x: -40, opacity: 0, duration: 1.0, ease: 'power3.out' }, s5.start + 1.4);
+  }
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+@import "../_base/chrome.css";
+
+/* claim-card overrides — image-led variant */
+
+html, body, #root, .stage {
+  background: #0e0d0c;
+}
+
+.scene {
+  /* image-led scenes don't use the editorial padding */
+  padding: 0;
+}
+
+/* The eyebrow pill and brand mark are positioned globally (chrome.css)
+   and ride above all scenes. They're written once in the composition,
+   not per scene. */
+
+/* No template-specific styles beyond chrome — the visual is everything. */

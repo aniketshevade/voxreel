@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="./styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="{{CONCEPT_ID}}" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
+
+  <!-- Persistent chrome: eyebrow top-left, brand bottom-right. Stays put across scenes. -->
+  <div class="eyebrow-pill">{{EYEBROW}}</div>
+  <div class="brand-mark">{{OUTRO_BRAND}}</div>
+
+  <!-- Scene 1: Hook -->
+  <section class="scene" id="s1">
+    {{S1_VISUAL_HTML}}
+  </section>
+
+  <!-- Scene 2: Setup -->
+  <section class="scene" id="s2">
+    {{S2_VISUAL_HTML}}
+  </section>
+
+  <!-- Scene 3: Evidence -->
+  <section class="scene" id="s3">
+    {{S3_VISUAL_HTML}}
+  </section>
+
+  <!-- Scene 4: Counter -->
+  <section class="scene" id="s4">
+    {{S4_VISUAL_HTML}}
+  </section>
+
+  <!-- Scene 5: Resolution -->
+  <section class="scene" id="s5">
+    {{S5_VISUAL_HTML}}
+  </section>
+
+  <!-- Universal caption strip (shared across all 5 scenes — runs continuously) -->
+  <div class="caption-strip">
+    {{CAPTION_STRIP_HTML}}
+  </div>
+
+  <audio id="narration" src="./narration.wav" preload="auto"></audio>
+  <audio id="music" src="./music.mp3" preload="auto" loop></audio>
+
+</div>
+
+<script>
+  // Compose-time injections
+  window.__TIMINGS__ = /*__TIMINGS__*/{};
+  window.__WORDS__ = /*__WORDS__*/[];
+  window.__SENTENCES__ = /*__SENTENCES__*/[];
+  window.__TOTAL__ = /*__TOTAL__*/0;
+
+  // Register timeline for HyperFrames frame-by-frame seeking.
+  window.__timelines = window.__timelines || {};
+  window.tl = gsap.timeline({ paused: true });
+  window.__timelines["{{CONCEPT_ID}}"] = window.tl;
+  const tl = window.tl;
+  const T = window.__TIMINGS__;
+  const TOTAL = window.__TOTAL__;
+  const FADE = 0.35;
+
+  // Initialize: hide all scenes
+  ["s1","s2","s3","s4","s5"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) gsap.set(el, { opacity: 0 });
+  });
+
+  // Tween-only scene transitions (deterministic under HyperFrames seeking)
+  ["s1","s2","s3","s4","s5"].forEach(function (id) {
+    const t = T[id]; if (!t) return;
+    const sceneEl = document.getElementById(id);
+    if (!sceneEl) return;
+    tl.fromTo(sceneEl,
+      { opacity: 0 },
+      { opacity: 1, duration: FADE, ease: "power1.out" },
+      t.start
+    );
+    tl.to(sceneEl,
+      { opacity: 0, duration: FADE, ease: "power1.in" },
+      t.start + t.duration - FADE
+    );
+
+    const img = sceneEl.querySelector(".bg-image");
+    if (img) {
+      tl.fromTo(img,
+        { scale: 1.0, transformOrigin: "50% 50%" },
+        { scale: 1.06, duration: t.duration, ease: "none" },
+        t.start
+      );
+    }
+  });
+
+  // Audio + timeline sync
+  const narration = document.getElementById("narration");
+  const music = document.getElementById("music");
+  if (music) { music.volume = 0.18; }
+
+  function start() {
+    if (narration) { try { narration.currentTime = 0; narration.play().catch(()=>{}); } catch(e){} }
+    if (music) { try { music.currentTime = 0; music.play().catch(()=>{}); } catch(e){} }
+  }
+
+  // ─── Karaoke captions (inline to avoid inter-script scope issues) ───
+  /*__KARAOKE_CAPTIONS__*/
+
+  // Live preview only — HyperFrames pauses and seeks the registered timeline.
+  if (narration && narration.readyState >= 2) {
+    tl.play(0); start();
+  } else if (narration) {
+    narration.addEventListener("canplaythrough", function () {
+      tl.play(0); start();
+    }, { once: true });
+  } else {
+    tl.play(0);
+  }
+</script>
+
+<script src="./lottie-init.js"></script>
+</body>
+</html>

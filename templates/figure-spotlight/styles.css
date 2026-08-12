@@ -1,0 +1,22 @@
+@import "../_base/chrome.css";
+
+/* figure-spotlight (image-led variant) */
+
+html, body, #root, .stage {
+  background: #0e0d0c;
+}
+
+.scene { padding: 0; }
+
+/* Slight extra warmth on portraits */
+.scene-visual.is-photo .bg-image,
+.scene-visual.is-portrait .bg-image {
+  filter: contrast(1.04) saturate(0.96);
+}
+
+/* Title scene typography for the gradient fallback uses the editorial italic */
+.scene-visual.is-fallback .fallback-title {
+  font-family: ui-serif, "Iowan Old Style", "Charter", Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+}

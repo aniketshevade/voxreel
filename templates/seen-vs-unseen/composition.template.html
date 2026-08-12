@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+
+<div id="root"
+     class="stage"
+     data-composition-id="main"
+     data-start="0"
+     data-duration="{{TOTAL}}"
+     data-width="1080"
+     data-height="1920">
+
+  <!-- Scene 1: TITLE -->
+  <section class="scene clip" id="s1" data-start="{{S1_START}}" data-duration="{{S1_DURATION}}">
+    <div class="eyebrow">{{EYEBROW}}</div>
+    <h1>{{TITLE_HTML}}</h1>
+    <p class="lead">{{LEAD}}</p>
+    <div class="footer-rule">
+      <span>{{ATTRIBUTION}}</span>
+      <span data-stamp="s1"></span>
+    </div>
+  </section>
+
+  <!-- Scene 2: THE STORY -->
+  <section class="scene clip" id="s2" data-start="{{S2_START}}" data-duration="{{S2_DURATION}}">
+    <div class="eyebrow">The story</div>
+    <h2>{{S2_HEADLINE}}</h2>
+    {{S2_ILLUSTRATION_HTML}}
+    <div class="footer-rule">
+      <span>Setup</span>
+      <span data-stamp="s2"></span>
+    </div>
+  </section>
+
+  <!-- Scene 3: WHAT IS SEEN -->
+  <section class="scene clip" id="s3" data-start="{{S3_START}}" data-duration="{{S3_DURATION}}">
+    <div class="eyebrow" style="color: var(--accent-2);">What is seen</div>
+    <h2>{{S3_HEADLINE}}</h2>
+    <div class="ledger">
+      <div class="row"><span class="label">{{LEDGER_1_LABEL}}</span><span class="amt">{{LEDGER_1_AMT}}</span></div>
+      <div class="row"><span class="label">{{LEDGER_2_LABEL}}</span><span class="amt">{{LEDGER_2_AMT}}</span></div>
+      <div class="row"><span class="label">{{LEDGER_3_LABEL}}</span><span class="amt">{{LEDGER_3_AMT}}</span></div>
+      <div class="total"><span>{{LEDGER_TOTAL_LABEL}}</span><span class="amt">{{LEDGER_TOTAL_AMT}}</span></div>
+    </div>
+    <div class="caption">{{S3_CAPTION}}</div>
+    <div class="footer-rule">
+      <span>The seen</span>
+      <span data-stamp="s3"></span>
+    </div>
+  </section>
+
+  <!-- Scene 4: WHAT IS UNSEEN -->
+  <section class="scene clip" id="s4" data-start="{{S4_START}}" data-duration="{{S4_DURATION}}">
+    <div class="eyebrow">What is unseen</div>
+    <h2>{{S4_HEADLINE_HTML}}</h2>
+    <div class="opportunity">
+      <div class="card">
+        <div class="tag">{{S4_CARD1_TAG}}</div>
+        <h3>{{S4_CARD1_HEAD}}</h3>
+        <p>{{S4_CARD1_BODY}}</p>
+      </div>
+      <div class="versus">&ne;</div>
+      <div class="card lost">
+        <div class="tag">{{S4_CARD2_TAG}}</div>
+        <h3>{{S4_CARD2_HEAD}}</h3>
+        <p>{{S4_CARD2_BODY}}</p>
+      </div>
+    </div>
+    <div class="footer-rule">
+      <span>The unseen</span>
+      <span data-stamp="s4"></span>
+    </div>
+  </section>
+
+  <!-- Scene 5: QUOTE -->
+  <section class="scene clip" id="s5" data-start="{{S5_START}}" data-duration="{{S5_DURATION}}">
+    <blockquote>
+      "{{QUOTE_TEXT}}"
+      <cite>&mdash; {{QUOTE_ATTRIBUTION}}</cite>
+    </blockquote>
+    <div class="footer-rule">
+      <span>Takeaway</span>
+      <span data-stamp="s5"></span>
+    </div>
+  </section>
+
+  <audio id="narration" src="./narration.wav" data-start="0" preload="auto"></audio>
+  <audio id="music" src="./music.mp3" data-start="0" data-volume="0.15" preload="auto"></audio>
+
+</div>
+
+<script>
+  const TIMINGS = /*__TIMINGS__*/{};
+  const TOTAL = /*__TOTAL__*/0;
+
+  function fmt(t) {
+    const m = String(Math.floor(t / 60)).padStart(2, '0');
+    const s = String(Math.floor(t % 60)).padStart(2, '0');
+    return `${m} : ${s}`;
+  }
+  Object.entries(TIMINGS).forEach(([id, t]) => {
+    const el = document.querySelector(`[data-stamp="${id}"]`);
+    if (el) el.textContent = `${fmt(t.start)} — ${fmt(t.start + t.duration)}`;
+  });
+
+  const tl = gsap.timeline({ paused: true });
+
+  // Scene 1: title fade-in
+  const s1 = TIMINGS.s1;
+  if (s1) {
+    tl.set('#s1', { opacity: 1 }, s1.start)
+      .from('#s1 .eyebrow', { y: 20, opacity: 0, duration: 0.6, ease: 'power2.out' }, s1.start)
+      .from('#s1 h1', { y: 60, opacity: 0, duration: 1.0, ease: 'power3.out' }, s1.start + 0.4)
+      .from('#s1 .lead', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out' }, s1.start + 1.0)
+      .to('#s1', { opacity: 0, duration: 0.5, ease: 'power1.in' }, s1.start + s1.duration - 0.5);
+  }
+
+  // Scene 2: illustration reveal
+  const s2 = TIMINGS.s2;
+  if (s2) {
+    tl.set('#s2', { opacity: 1 }, s2.start)
+      .from('#s2 .eyebrow', { y: 20, opacity: 0, duration: 0.5 }, s2.start)
+      .from('#s2 h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, s2.start + 0.3)
+      .from('#s2 .illustration, #s2 .shop', { y: 60, opacity: 0, duration: 0.6, ease: 'power2.out' }, s2.start + 0.6)
+      .to('#s2', { opacity: 0, duration: 0.5 }, s2.start + s2.duration - 0.5);
+  }
+
+  // Scene 3: ledger reveal
+  const s3 = TIMINGS.s3;
+  if (s3) {
+    const rowGap = (s3.duration - 1.5) / 4;
+    tl.set('#s3', { opacity: 1 }, s3.start)
+      .from('#s3 .eyebrow', { y: 20, opacity: 0, duration: 0.5 }, s3.start)
+      .from('#s3 h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, s3.start + 0.3)
+      .from('#s3 .row:nth-child(1)', { y: 30, opacity: 0, duration: 0.5 }, s3.start + 1.0)
+      .from('#s3 .row:nth-child(2)', { y: 30, opacity: 0, duration: 0.5 }, s3.start + 1.0 + rowGap)
+      .from('#s3 .row:nth-child(3)', { y: 30, opacity: 0, duration: 0.5 }, s3.start + 1.0 + 2*rowGap)
+      .from('#s3 .total', { y: 30, opacity: 0, duration: 0.6 }, s3.start + 1.0 + 3*rowGap)
+      .from('#s3 .caption', { y: 20, opacity: 0, duration: 0.5 }, s3.start + 1.0 + 3.5*rowGap)
+      .to('#s3', { opacity: 0, duration: 0.5 }, s3.start + s3.duration - 0.5);
+  }
+
+  // Scene 4: strike + cards
+  const s4 = TIMINGS.s4;
+  if (s4) {
+    tl.set('#s4', { opacity: 1 }, s4.start)
+      .from('#s4 .eyebrow', { y: 20, opacity: 0, duration: 0.5 }, s4.start)
+      .from('#s4 h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, s4.start + 0.3)
+      .add(() => document.querySelector('#s4 .strike')?.classList.add('struck'), s4.start + 1.5)
+      .from('#s4 .card:first-child', { y: 50, opacity: 0, duration: 0.7, ease: 'power3.out' }, s4.start + 2.0)
+      .from('#s4 .versus', { scale: 0, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, s4.start + 2.7)
+      .from('#s4 .card.lost', { y: 50, opacity: 0, duration: 0.7, ease: 'power3.out' }, s4.start + 3.0)
+      .to('#s4', { opacity: 0, duration: 0.5 }, s4.start + s4.duration - 0.5);
+  }
+
+  // Scene 5: quote
+  const s5 = TIMINGS.s5;
+  if (s5) {
+    tl.set('#s5', { opacity: 1 }, s5.start)
+      .from('#s5 blockquote', { y: 50, opacity: 0, duration: 1.4, ease: 'power3.out' }, s5.start)
+      .from('#s5 cite', { y: 20, opacity: 0, duration: 0.8 }, s5.start + 1.0);
+  }
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
