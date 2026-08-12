@@ -15,6 +15,8 @@ export function layout(title: string, body: string): string {
       <div class="nav-links">
         <a href="/">Scripts</a>
         <a href="/new">+ New</a>
+        <a href="/voice">Voice</a>
+        <a href="/setup">Setup</a>
       </div>
     </nav>
   </header>

@@ -5,6 +5,8 @@ import { scriptsRoutes } from "./routes/scripts.ts";
 import { renderRoutes } from "./routes/render.ts";
 import { previewRoutes } from "./routes/preview.ts";
 import { captionRoutes } from "./routes/caption.ts";
+import { setupRoutes } from "./routes/setup.ts";
+import { voiceRoutes } from "./routes/voice.ts";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 
@@ -54,6 +56,11 @@ app.route("/", scriptsRoutes);
 app.route("/render", renderRoutes);
 app.route("/preview", previewRoutes);
 app.route("/caption", captionRoutes);
+
+// Registered as functions rather than sub-apps: both own absolute paths and
+// need the project root to inspect and write local files.
+setupRoutes(app, ROOT);
+voiceRoutes(app, ROOT);
 
 console.log("voxreel studio → http://localhost:3000");
 
