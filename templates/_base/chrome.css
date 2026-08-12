@@ -174,17 +174,21 @@ audio { display: none; }
   inset: 0;
 }
 
-/* Dark scrim at the bottom for caption legibility (above the bg image) */
-.scene-visual::after {
+/* Bottom scrim for caption legibility over photography.
+   Deliberately light and confined to the lower third — captions carry their
+   own outline (see .caption-sentence), so the scrim only has to take the edge
+   off a bright photo, not black out the frame.
+   Not applied to fallback/vector scenes: they are light by design and a dark
+   wash muddies them. */
+.scene-visual:not(.is-fallback)::after {
   content: "";
   position: absolute;
-  inset: 40% 0 0 0;
+  inset: 62% 0 0 0;
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.35) 40%,
-    rgba(0, 0, 0, 0.75) 70%,
-    rgba(0, 0, 0, 0.92) 100%
+    rgba(0, 0, 0, 0.16) 55%,
+    rgba(0, 0, 0, 0.30) 100%
   );
   pointer-events: none;
   z-index: 2;  /* above bg-image (z-index auto), below caption-strip (z-index 20) */
@@ -280,7 +284,16 @@ audio { display: none; }
   letter-spacing: -0.01em;
   text-align: center;
   color: var(--caption-ink);
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95);
+  /* Hard outline rather than a background panel or a heavy scrim. This is what
+     keeps white captions readable over BOTH a dark photo and the light cream
+     fallback — the caption strip is shared across every scene, so it cannot be
+     themed per scene. */
+  text-shadow:
+    -3px -3px 0 rgba(0, 0, 0, 0.92),  3px -3px 0 rgba(0, 0, 0, 0.92),
+    -3px  3px 0 rgba(0, 0, 0, 0.92),  3px  3px 0 rgba(0, 0, 0, 0.92),
+     0   -3px 0 rgba(0, 0, 0, 0.92),  0    3px 0 rgba(0, 0, 0, 0.92),
+    -3px  0   0 rgba(0, 0, 0, 0.92),  3px  0   0 rgba(0, 0, 0, 0.92),
+     0    6px 28px rgba(0, 0, 0, 0.45);
   opacity: 0;
 }
 
@@ -288,11 +301,14 @@ audio { display: none; }
   display: inline-block;
   color: var(--caption-ink);
   margin: 0 4px 0 0;
-  /* Karaoke flash: each word's `style="animation-delay"` (set inline at
-     compose time) drives a brief yellow pulse exactly when that word is
-     spoken. Pure CSS — survives HyperFrames frame-by-frame seeking. */
+  /* Progressive reveal: each word's `style="animation-delay"` (set inline at
+     compose time) is its spoken start, so the word is invisible until it is
+     said, arrives on the amber accent, then settles into the caption ink and
+     stays. `animation-fill-mode: both` is what holds the 0% state during the
+     delay and the 100% state afterwards.
+     Pure CSS — survives HyperFrames frame-by-frame seeking. */
   animation-name: word-pop;
-  animation-duration: 0.32s;
+  animation-duration: 0.26s;
   animation-iteration-count: 1;
   animation-fill-mode: both;
   animation-timing-function: ease-out;
@@ -301,21 +317,21 @@ audio { display: none; }
   animation-delay: 9999s;
 }
 
-/* Default karaoke flash: yellow color + lift. */
+/* Word appears as it is spoken, lands amber, settles to ink. */
 @keyframes word-pop {
-  0%   { color: var(--caption-ink);   transform: translateY(0); }
-  18%  { color: var(--caption-active); transform: translateY(-3px); }
-  60%  { color: var(--caption-active); transform: translateY(0); }
-  100% { color: var(--caption-ink);   transform: translateY(0); }
+  0%   { opacity: 0; color: var(--caption-active); transform: translateY(8px) scale(0.96); }
+  45%  { opacity: 1; color: var(--caption-active); transform: translateY(-3px) scale(1.02); }
+  70%  { opacity: 1; color: var(--caption-active); transform: translateY(0) scale(1); }
+  100% { opacity: 1; color: var(--caption-ink);    transform: translateY(0) scale(1); }
 }
 
 /* Actor-coded karaoke flash: keep the actor's color, boost brightness +
    add a glow to mark the moment without losing the color identity. */
 @keyframes word-pop-actor {
-  0%   { filter: brightness(1);   transform: translateY(0);    text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
-  18%  { filter: brightness(1.5); transform: translateY(-3px); text-shadow: 0 0 28px currentColor, 0 4px 24px rgba(0,0,0,0.85); }
-  60%  { filter: brightness(1.5); transform: translateY(0);    text-shadow: 0 0 28px currentColor, 0 4px 24px rgba(0,0,0,0.85); }
-  100% { filter: brightness(1);   transform: translateY(0);    text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+  0%   { opacity: 0; filter: brightness(1);   transform: translateY(8px) scale(0.96); }
+  45%  { opacity: 1; filter: brightness(1.5); transform: translateY(-3px) scale(1.02); }
+  70%  { opacity: 1; filter: brightness(1.5); transform: translateY(0) scale(1); }
+  100% { opacity: 1; filter: brightness(1);   transform: translateY(0) scale(1); }
 }
 
 /* Override the animation-name for actor-tagged words */
