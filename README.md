@@ -60,7 +60,7 @@ from one that does not (see [docs/](#documentation)).
 | Tool | Why | Install |
 | ---- | --- | ------- |
 | [Bun](https://bun.sh) ≥ 1.1 | Orchestration, compose, render stages | `curl -fsSL https://bun.sh/install \| bash` |
-| Python 3.10–3.13 | TTS + alignment | [python.org](https://www.python.org/downloads/) |
+| Python 3.10–3.12 | TTS + alignment | [python.org](https://www.python.org/downloads/) |
 | [FFmpeg](https://ffmpeg.org) | Audio mixing, compositing | `brew install ffmpeg` / `apt install ffmpeg` |
 
 A GPU is optional but strongly recommended. On CPU, expect narration of a
@@ -81,10 +81,15 @@ cd voxreel
 
 bun install
 
-python -m venv .venv
+python3.12 -m venv .venv           # 3.13 is not supported — see note below
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e .
 ```
+
+> **Python 3.13 will fail to install.** The TTS and alignment stacks pin
+> incompatible torch versions unless whisperx is held at 3.3.x, and that
+> combination requires numpy 1.x, which publishes no 3.13 wheels. pip then
+> tries to build numpy from source and dies. Use 3.10, 3.11 or 3.12.
 
 Then add your API keys (all free tiers, all optional):
 

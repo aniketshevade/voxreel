@@ -6,18 +6,34 @@ build-backend = "setuptools.build_meta"
 name = "voxreel-pipeline"
 version = "0.1.0"
 description = "Python side: Chatterbox TTS voice cloning + WhisperX forced alignment"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.10,<3.13"
 
+# Version pins are deliberate, not laziness.
+#
+# chatterbox-tts requires torch==2.6.0, while whisperx 3.4+ requires
+# torch~=2.8. Those are mutually exclusive, so whisperx is held at the 3.3.x
+# line, which is the last one compatible with torch 2.6.
+#
+# That stack in turn needs numpy 1.x, and numpy 1.26 publishes no wheels for
+# Python 3.13 — hence the <3.13 ceiling above. Without it, pip falls back to
+# building numpy from source and the install fails.
 dependencies = [
     "chatterbox-tts>=0.1.0",
-    "whisperx>=3.1.0",
-    "torch>=2.6.0",
-    "torchaudio>=2.6.0",
+    "whisperx>=3.3,<3.4",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
     "soundfile>=0.12.1",
-    "numpy>=1.26",
+    "numpy>=1.26,<2",
     "pillow>=10.0",
     "python-frontmatter>=1.1.0",
     "click>=8.1.7",
+    # Runtime dependency, not a build tool. chatterbox-tts → resemble-perth
+    # imports pkg_resources, which ships inside setuptools and is no longer
+    # present in fresh virtualenvs. Without it perth silently sets its
+    # watermarker class to None and narration dies with an unhelpful
+    # "TypeError: 'NoneType' object is not callable". Capped below 81, where
+    # pkg_resources is removed.
+    "setuptools>=68,<81",
 ]
 
 [tool.setuptools]
