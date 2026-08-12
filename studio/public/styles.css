@@ -404,3 +404,23 @@ input:focus, textarea:focus {
 .prim-fields { border-top: 1px dashed var(--line, #2a2a2a); padding-top: .8rem; margin-top: .6rem; }
 .build-actions { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0; }
 .build-actions .btn.primary { margin-left: auto; }
+
+/* ─── Customization controls ───────────────────────────────────── */
+.inline-set { border: 1px dashed var(--line, #2a2a2a); border-radius: 10px;
+              padding: .7rem .9rem; }
+.inline-set legend { font-size: .78rem; text-transform: uppercase;
+                     letter-spacing: .06em; opacity: .7; padding: 0 .4rem; }
+.radio { display: flex; align-items: center; gap: .5rem; margin: .35rem 0;
+         text-transform: none; letter-spacing: normal; font-size: .9rem; }
+.radio input { width: auto; }
+.radio span strong { margin-right: .35rem; }
+.swatches { display: flex; gap: 1rem; flex-wrap: wrap; }
+.swatch { display: flex; align-items: center; gap: .4rem; cursor: pointer;
+          text-transform: none; letter-spacing: normal; font-size: .88rem; }
+.swatch input { width: auto; }
+.dot { width: 16px; height: 16px; border-radius: 50%; display: inline-block;
+       border: 1px solid rgba(255,255,255,.25); }
+.dot.amber { background: #d97706; }
+.dot\.blue-grey, .dot.blue-grey { background: #475569; }
+.dot.teal  { background: #0d9488; }
+.dot.coral { background: #dc2626; }

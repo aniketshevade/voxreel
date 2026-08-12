@@ -163,6 +163,31 @@ ${
       <label class="fld">Brand mark
         <input name="brand_mark" placeholder="leave empty for none" />
       </label>
+
+      <fieldset class="fld wide inline-set">
+        <legend>Format</legend>
+        <label class="radio">
+          <input type="radio" name="format" value="reel" checked />
+          <span><strong>Reel</strong> 1080×1920 — Instagram, Shorts, TikTok</span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="format" value="youtube-longform" />
+          <span><strong>YouTube</strong> 1920×1080 — quieter captions, chapter chrome</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="fld wide inline-set">
+        <legend>Default accent <span class="fld-hint">applies to every scene; override per scene below</span></legend>
+        <div class="swatches">
+          ${ACCENTS.map(
+            (a, i) => `<label class="swatch">
+              <input type="radio" name="default_accent" value="${a}"${i === 0 ? " checked" : ""}
+                     onchange="applyAccent(this.value)" />
+              <span class="dot ${a}"></span><span class="sw-name">${a}</span>
+            </label>`,
+          ).join("")}
+        </div>
+      </fieldset>
     </div>
   </section>
 
@@ -183,6 +208,21 @@ ${
 
 <script>
 let sceneCount = 3;
+
+// Set every scene's accent at once. Scene-level selects stay editable, so this
+// is a starting point rather than a lock.
+function applyAccent(value) {
+  document.querySelectorAll('select[name$="_data_accent"]').forEach(sel => {
+    sel.value = value;
+  });
+}
+
+// New scenes and freshly swapped field sets should inherit the chosen accent
+// rather than silently reverting to the first option.
+document.body.addEventListener('htmx:afterSwap', () => {
+  const chosen = document.querySelector('input[name=default_accent]:checked');
+  if (chosen) applyAccent(chosen.value);
+});
 
 async function addScene() {
   const res = await fetch('/build/scene/' + sceneCount);
@@ -324,6 +364,12 @@ function total() {
     };
     const voice = get("voice");
     if (voice) frontmatter.voice = voice;
+
+    // Only written when it changes behaviour — the composite stage treats a
+    // missing format as the vertical reel default.
+    if (get("format") === "youtube-longform") {
+      frontmatter.format = "youtube-longform";
+    }
 
     const file = matter.stringify(bodies.join("\n\n"), frontmatter);
     const dest = path.join(ROOT, "scripts", `${slug}.md`);
