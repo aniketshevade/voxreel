@@ -186,14 +186,17 @@ export function dwCollectivesScene(config: DwCollectivesConfig = {}) {
             chain(
               waitFor(noise(i, g + 3) * 0.15),
               all(
-                d.scale(0.35, 0.5, easeInCubic),
-                d.fill(COLORS.inkMuted, 0.5),
+                d.scale(0.45, 0.5, easeInCubic),
+                // Ash has to stay legible: inkMuted is already 30% alpha, so
+                // fading it further made the dead collectives vanish entirely
+                // and left two thirds of the frame empty.
+                d.fill(COLORS.neutral, 0.5),
                 d.position.y(d.position.y() + 120 + noise(i, 7) * 40, 0.6, easeInCubic),
-                d.opacity(0.25, 0.5),
+                d.opacity(0.55, 0.5),
               ),
             ),
           ),
-          labels[g]().opacity(0.3, 0.4),
+          labels[g]().opacity(0.5, 0.4),
         ),
       );
     }
@@ -391,11 +394,10 @@ export function dwReportsScene(config: DwReportsConfig = {}) {
       segs[1].fill(COLORS.teal, 0.5),
       segs[2].fill(accent, 0.5),
       gapNote().opacity(1, 0.45, easeOutCubic),
-      // Dim the covered ones so attention lands on the gap.
-      cards[0].opacity(0.4, 0.5),
-      cards[1].opacity(0.4, 0.5),
-      counts[0].opacity(0.4, 0.5),
-      counts[1].opacity(0.4, 0.5),
+      // Recede the cards so attention lands on the gap — but not so far that
+      // the page counts stop being readable; they are the data.
+      cards[0].opacity(0.7, 0.5),
+      cards[1].opacity(0.7, 0.5),
     );
     elapsed += 0.6;
 
