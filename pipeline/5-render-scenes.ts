@@ -43,12 +43,11 @@ const PRIMITIVES: Record<string, { module: string; fn: string }> = {
   "line-graph":       { module: "./primitives/line-graph",       fn: "lineGraphScene" },
   "montage":          { module: "./primitives/montage",          fn: "montageScene" },
   "yt-field":         { module: "./bespoke/yt-field",            fn: "ytFieldScene" },
-  "yt-cod":           { module: "./bespoke/yt-cod",              fn: "ytCodScene" },
-  "yt-split":         { module: "./bespoke/yt-split",            fn: "ytSplitScene" },
-  "yt-fixes":         { module: "./bespoke/yt-fixes",            fn: "ytFixesScene" },
-  "yt-principles":    { module: "./bespoke/yt-principles",       fn: "ytPrinciplesScene" },
-  "yt-nobel":         { module: "./bespoke/yt-nobel",            fn: "ytNobelScene" },
-  "yt-close":         { module: "./bespoke/yt-close",            fn: "ytCloseScene" },
+  "dw-collectives":   { module: "./bespoke/dw-conspiracy",     fn: "dwCollectivesScene" },
+  "dw-reports":       { module: "./bespoke/dw-conspiracy",     fn: "dwReportsScene" },
+  "dw-sandbox":       { module: "./bespoke/dw-conspiracy",     fn: "dwSandboxScene" },
+  "dw-loop":          { module: "./bespoke/dw-conspiracy",     fn: "dwLoopScene" },
+  "dw-chapter":       { module: "./bespoke/dw-conspiracy",     fn: "dwChapterScene" },
 };
 
 interface SceneSpec {
