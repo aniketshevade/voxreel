@@ -1,0 +1,23 @@
+/* Typography for rendered scenes.
+ *
+ * Deliberately system-font only: the renderer must never wait on a network
+ * request mid-render, and a missing @font-face with `font-display: block`
+ * shows nothing at all until it times out — which bakes blank text into
+ * frames. Every scene declares a full fallback stack, so this file only has
+ * to establish sane defaults.
+ *
+ * To use a custom face, drop the .woff2 into `public/fonts/`, add an
+ * @font-face here with `font-display: swap`, and name it first in the scene's
+ * fontFamily stack.
+ */
+
+:root {
+  --scene-serif: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+  --scene-sans: Inter, "Helvetica Neue", Helvetica, system-ui, sans-serif;
+  --scene-mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+}
+
+body {
+  margin: 0;
+  font-family: var(--scene-sans);
+}

@@ -84,6 +84,9 @@ bun install
 python3.12 -m venv .venv           # 3.13 is not supported — see note below
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e .
+
+# Vector-animation engine has its own dependencies
+cd motion-canvas-project && npm install && cd ..
 ```
 
 > **Python 3.13 will fail to install.** The TTS and alignment stacks pin
